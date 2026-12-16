@@ -52,11 +52,16 @@ Look at the stills (Read the jpgs): text must be readable and not cut off. Fix t
 Check the final file is 31 s and between 75 KB and 500 MB.
 
 ## 4. Upload the video (public link)
-Create a release on this repo and attach the mp4:
+GitHub releases are not available to the agent, so the video is committed to the repo:
 ```
-gh release create ep-NNN out/NNN-slug.mp4 --repo safiisme/2am-videos --title "Episode NNN" --notes "2AM video"
+cp out/NNN-slug.mp4 videos/NNN-slug.mp4
+git add videos/NNN-slug.mp4 episodes/NNN-slug.json
+git -c user.name=2AM-agent -c user.email=info.2amweb@gmail.com commit -m "Video NNN"
+git -c push.negotiate=true push
 ```
-Public URL: `https://github.com/safiisme/2am-videos/releases/download/ep-NNN/NNN-slug.mp4`
+Public URL: `https://raw.githubusercontent.com/safiisme/2am-videos/main/videos/NNN-slug.mp4`
+Check it with `curl -sIL <url>`: it must return HTTP 200 and the right content-length before posting (wait 10 s and retry up to 3 times).
+Keep the repo small: delete videos older than 6 weeks from `videos/` (they are already on LinkedIn).
 
 ## 5. Post
 Re-check `history.json` for today's date (rule 0). Then call the Windsor.ai tool
@@ -65,5 +70,5 @@ Follow rule 0 for "still processing".
 
 ## 6. Record and report
 Add to `history.json` → `posted`: `{ "date": "YYYY-MM-DD", "id": "...", "business": "...", "angle": "...", "post": "<what the tool returned>" }`.
-Commit the episode file and history (`git add episodes history.json && git commit -m "Post NNN" && git push`).
+Commit history (`git add history.json && git commit -m "Post NNN" && git -c push.negotiate=true push`).
 Send Safi a short message: what was posted, the caption's first line, and the video file.
