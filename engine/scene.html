@@ -268,24 +268,28 @@ const notifs = EP.notifs.slice(0, 3).map(([a, b]) => {
 let logo = null, dot = null;
 const TAG = EP.tag || {};
 const tagTex = canvasTex(1200, 300, (g, w, h) => {
-  g.textAlign = 'center'; g.fillStyle = ACC; fitFont(g, TAG.headline || "Open, even when you're closed.", 700, 74, w - 40, '"Inter Display"'); g.fillText(TAG.headline || "Open, even when you're closed.", w / 2, 100);
-  g.fillStyle = '#d9d6ff'; fitFont(g, TAG.sub || 'One-page websites for small businesses', 400, 44, w - 40); g.fillText(TAG.sub || 'One-page websites for small businesses', w / 2, 180);
+  g.textAlign = 'center'; g.fillStyle = '#f1efff'; fitFont(g, TAG.headline || "Open, even when you're closed.", 700, 74, w - 40, '"Inter Display"'); g.fillText(TAG.headline || "Open, even when you're closed.", w / 2, 100);
+  g.fillStyle = '#b9b2ff'; fitFont(g, TAG.sub || 'One-page websites for small businesses', 400, 44, w - 40); g.fillText(TAG.sub || 'One-page websites for small businesses', w / 2, 180);
   g.fillStyle = '#fff4dc'; g.font = '600 44px Inter, sans-serif'; g.fillText('info.2amweb@gmail.com', w / 2, 262);
 });
 const tag = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.15), new THREE.MeshBasicMaterial({ map: tagTex, transparent: true, toneMapped: false, depthWrite: false }));
 tag.visible = false; scene.add(tag);
-const veil = new THREE.Mesh(new THREE.PlaneGeometry(40, 30), new THREE.MeshBasicMaterial({ color: LOOK.sky, transparent: true, opacity: 0, depthWrite: false })); veil.position.set(0, 4, 2.95); scene.add(veil);
-const logoLight = new THREE.PointLight('#ffd27a', 0, 12, 1.2); scene.add(logoLight);
-const fontReady = new Promise(res => new FontLoader().load('./node_modules/three/examples/fonts/helvetiker_bold.typeface.json', f => {
-  const geo = new TextGeometry('2AM', { font: f, size: 1.15, depth: 0.32, curveSegments: 10, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.035, bevelSegments: 4 });
-  geo.computeBoundingBox(); window.LOGO_HALF = (geo.boundingBox.max.x - geo.boundingBox.min.x) / 2; geo.translate(-(geo.boundingBox.max.x + geo.boundingBox.min.x) / 2, 0, -0.16);
-  logo = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#fff4dc', roughness: 0.25, metalness: 0.35, emissive: '#ffc857', emissiveIntensity: 0.12 }));
+const velvetTex = canvasTex(2048, 2048, (g, w, h) => { const gr = g.createRadialGradient(w / 2, h * 0.47, 80, w / 2, h / 2, w * 0.55); gr.addColorStop(0, '#3b27a6'); gr.addColorStop(0.5, '#241478'); gr.addColorStop(1, '#0c0634'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 16; i++) { const y = Math.random() * h, a = Math.random() * 0.6 - 0.3, hw = 40 + Math.random() * 90; g.save(); g.translate(w / 2, y); g.rotate(a); const fg = g.createLinearGradient(0, -hw, 0, hw); fg.addColorStop(0, 'rgba(0,0,0,0)'); fg.addColorStop(0.45, `rgba(140,120,255,${0.06 + Math.random() * 0.08})`); fg.addColorStop(0.6, 'rgba(0,0,20,0.18)'); fg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = fg; g.fillRect(-w, -hw, 2 * w, 2 * hw); g.restore(); }
+  const d = g.getImageData(0, 0, w, h); for (let i = 0; i < d.data.length; i += 4) { const n = (Math.random() - 0.5) * 14; d.data[i] += n; d.data[i + 1] += n; d.data[i + 2] += n; } g.putImageData(d, 0, 0); });
+const veil = new THREE.Mesh(new THREE.PlaneGeometry(40, 30), new THREE.MeshBasicMaterial({ map: velvetTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); veil.position.set(0, 4, 2.95); scene.add(veil);
+const logoLight = new THREE.PointLight('#e6e4ff', 0, 12, 1.2); scene.add(logoLight);
+const fontReady = (async () => {
+  const L = await (await fetch('./assets/logo.json')).json();
+  const toV = pts => pts.map(([x, y]) => new THREE.Vector2(x, y));
+  const shapes = L.shapes.map(sh => { const s = new THREE.Shape(toV(sh.outer)); sh.holes.forEach(h => s.holes.push(new THREE.Path(toV(h)))); return s; });
+  const geo = new THREE.ExtrudeGeometry(shapes, { depth: 0.09, bevelEnabled: true, bevelThickness: 0.018, bevelSize: 0.008, bevelSegments: 3, curveSegments: 4 });
+  geo.scale(1.55, 1.55, 1.55); geo.computeBoundingBox(); geo.center();
+  window.LOGO_HALF = (geo.boundingBox.max.x - geo.boundingBox.min.x) / 2;
+  logo = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#dcdce6', roughness: 0.32, metalness: 0.75, emissive: '#8f8cc9', emissiveIntensity: 0.18 }));
   logo.visible = false; scene.add(logo);
-  dot = new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 24), new THREE.MeshStandardMaterial({ color: '#ffc857', emissive: '#ffc857', emissiveIntensity: 1.2 }));
-  dot.visible = false; scene.add(dot);
-  res();
-}));
-
+  dot = new THREE.Object3D(); scene.add(dot);
+})();
 // ---------- camera path (mirrored with SX) ----------
 const V = (x, y, z) => new THREE.Vector3(x * SX, y, z);
 const OPEN = LOOK.opening || 'crane';
@@ -352,18 +356,15 @@ function update(t) {
     m.position.set(0, 5.75 - k * 0.6, 1.4);
     m.lookAt(camera.position);
   });
-  veil.material.opacity = 0.82 * endDim; veil.visible = endDim > 0.001;
+  veil.material.opacity = 0.97 * endDim; veil.visible = endDim > 0.001;
   if (logo) {
     const e = Math.min(1, Math.max(0, (t - 26.3) / 1.0)); const eb = back(e);
-    logo.visible = dot.visible = t > 26.2;
-    logo.position.set(0, 3.95 + (1 - eb) * -1.2, 3.2); logo.scale.setScalar(Math.max(0.001, 0.6 + 0.4 * eb));
-    logo.rotation.y = (1 - eb) * -0.9 * SX + Math.sin(t * 0.6) * 0.12; logo.rotation.x = -0.05;
-    const dv = back(Math.min(1, Math.max(0, (t - 26.9) / 0.5))); dot.scale.setScalar(Math.max(0.001, dv));
-    const off = new THREE.Vector3(window.LOGO_HALF + 0.26, 0.17, 0.05).multiplyScalar(logo.scale.x).applyAxisAngle(new THREE.Vector3(0, 1, 0), logo.rotation.y);
-    dot.position.set(logo.position.x + off.x, logo.position.y + off.y, logo.position.z + off.z);
+    logo.visible = t > 26.2;
+    logo.position.set(0, 4.4 + (1 - eb) * -1.2, 3.2); logo.scale.setScalar(Math.max(0.001, 0.6 + 0.4 * eb));
+    logo.rotation.y = (1 - eb) * -0.9 * SX + Math.sin(t * 0.6) * 0.1; logo.rotation.x = -0.04;
     logoLight.position.set(0, 4.6, 5.5); logoLight.intensity = 14 * e;
     const ta = ramp(t, 27.4, 28.1);
-    tag.visible = ta > 0.01; tag.material.opacity = ta; tag.position.set(0, 3.2 - (1 - ta) * 0.15, 3.25);
+    tag.visible = ta > 0.01; tag.material.opacity = ta; tag.position.set(0, 2.88 - (1 - ta) * 0.15, 3.25);
   }
 }
 
