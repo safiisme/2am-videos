@@ -212,6 +212,9 @@ def main():
     ep_path = os.path.abspath(sys.argv[1]); ep = json.load(open(ep_path))
     ep_rel = os.path.relpath(ep_path, ROOT); eid = ep["id"]
     work = os.path.join(ROOT, "work", eid); os.makedirs(work, exist_ok=True)
+    if "--no-check" not in sys.argv:
+        r = subprocess.run([sys.executable, os.path.join(ENG, "check_script.py"), ep_path])
+        if r.returncode != 0: raise SystemExit("Rewrite the script (see above), then run again.")
     srv = serve(); import time; time.sleep(1.0)
     try:
         if "--stills" in sys.argv:

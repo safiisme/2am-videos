@@ -78,27 +78,27 @@
   ],
   "lines": [
     {
-      "text": "2AM. Rain on an empty street.",
-      "say": "Two A M. Rain on an empty street."
+      "text": "I closed my garage at five."
     },
     {
-      "text": "Every garage on the road is shut."
+      "text": "Now it's 2AM, and the rain won't stop.",
+      "say": "Now it's two A M, and the rain won't stop."
     },
     {
-      "text": "But someone's car just broke down. They need a mechanic, fast."
+      "text": "Across town, a driver's car breaks down. They grab their phone."
     },
     {
-      "text": "One garage answers. Online."
+      "text": "My shutters stay down. My website doesn't."
     },
     {
-      "text": "Its website shows the services, the prices, and a booking button."
+      "text": "They see my services, my prices, and pick a time."
     },
     {
-      "text": "By sunrise, the bookings are already in."
+      "text": "I wake up to three jobs in my diary."
     },
     {
-      "text": "2AM. Open, even when you're closed.",
-      "say": "Two A M. Open, even when you're closed."
+      "text": "2AM. Your shop, awake all night.",
+      "say": "Two A M. Your shop, awake all night."
     }
   ],
   "tag": {
@@ -115,6 +115,8 @@
     "opening": "low"
   },
   "voice": "af_heart",
-  "caption": "It's 2AM and it's raining. Every garage on the street is shut 🌧️\n\nBut someone's car just broke down, and they're already searching for a mechanic for tomorrow morning.\n\nThe garage with a website is the one they find, trust and book. Even at 2AM.\n\nWe build simple one-page websites with your services, prices, opening hours and a booking button, so you're open even when you're closed.\n\n📩 info.2amweb@gmail.com\n\n#SmallBusiness #WebDesign #Malta #Mechanic #2AM",
-  "title": "2AM: the garage that stays open online"
+  "caption": "\"I closed my garage at five. I woke up to three jobs in my diary.\" 🔧🌧️\n\nThat's what happens when your business has a website.\n\nAt 2AM a driver's car breaks down, they grab their phone, and they book the garage that shows its services, prices and a booking button. Not the one with only a phone number.\n\nWe build simple one-page websites for small businesses in Malta, so your shop keeps working while you sleep.\n\n📩 info.2amweb@gmail.com\n\n#SmallBusiness #Malta #Mechanic #WebDesign #2AM",
+  "title": "I closed my garage at five. Then this happened.",
+  "format": "owner",
+  "angle": "garage owner tells the story, rainy night breakdown"
 }

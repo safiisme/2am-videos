@@ -29,14 +29,28 @@ Copy the shape of `episodes/001-garage-rain.json` into `episodes/NNN-<slug>.json
 - `search`: the query a real customer would type at 2AM, a results title, 2 made-up rivals with ratings
 - `site`: domain (heroname.mt), icon from the list, tagline ≤ 34 chars, `listTitle` (Prices / Menu / Services / Treatments), 3 items with € prices, 2 opening-hours rows, CTA ≤ 22 chars
 - `notifs`: 3 notifications that fit the business (bookings, orders, enquiries)
-- `lines`: exactly 7 voice lines telling a NEW angle of the same story shape:
-  1 scene at 2AM (≤ 7 words) · 2 everything is closed (≤ 8 words) · 3 a customer needs this business right now (≤ 13 words)
-  · 4 one business answers online (≤ 7 words) · 5 what its website shows (≤ 13 words) · 6 the morning result (≤ 9 words)
-  · 7 always `2AM. Open, even when you're closed.` (or another ≤ 7-word 2AM sign-off).
+- `format`: the storytelling style. **Every video must have a brand-new script** — never reuse lines, phrases or the
+  story wording of earlier episodes (read ALL files in `episodes/`, including `000-posted-15dec.json`). Pick a format not used in the last 4 episodes:
+  - `owner` — the shop owner tells it in first person ("I closed my bakery at six…")
+  - `customer` — the customer tells it in first person ("It's 2AM and I need a vet…")
+  - `question` — opens with a question to business owners ("Where do your customers go when you're closed?")
+  - `twoshops` — compares two shops: one with a website, one without
+  - `timeline` — clock times as beats ("1:58. 2:00. 2:03…")
+  - `myth` — a common belief, then the truth ("'My customers find me on Facebook.' Do they, at 2AM?")
+  - `website` — the website itself speaks ("I'm a website. I never close.")
+  - `tourist` — a visitor new to Malta looking for this kind of shop
+  - `letter` — a short note to the owner ("Dear bakery owner, while you slept…")
+  - `numbers` — counts that happen in the story only (3 searches, 1 booking…). Never invent statistics or research.
+- `lines`: exactly 7 voice lines that follow the 7 picture beats of the video, told in the chosen format:
+  1 night street (≤ 8 words) · 2 everything closed / rain or quiet (≤ 9 words) · 3 a customer searches on their phone (≤ 13 words)
+  · 4 one shop's sign lights up because it has a website (≤ 8 words) · 5 the website on the phone: what it shows (≤ 12 words)
+  · 6 morning, bookings/orders arrive (≤ 9 words) · 7 a 2AM sign-off (≤ 7 words, must start with "2AM", different from the last 3 episodes).
   Write "2AM" in `text` and "Two A M" in `say`.
+  `engine/check_script.py` runs automatically and refuses scripts that repeat earlier ones. If it fails, rewrite and try again.
+- `angle`: one line saying what is new about this story (who, situation).
 - `look`: vary it every time — `mirror` true/false, `rain` true/false (rain at most every 3rd post), `opening` one of crane/low/side,
   `sky` a deep night colour, `dawn` a warm colour, `seed` = the episode number.
-- `caption`: the LinkedIn text, 60–120 words: a hook line about this business at 2AM, the problem, the point (customers find and book the shop with a website),
+- `caption`: the LinkedIn text, 60–120 words, written fresh in the same format as the script (no reused sentences from earlier captions): a hook line, the problem, the point (customers find and book the shop with a website),
   what 2AM builds, `📩 info.2amweb@gmail.com`, then 3–5 hashtags incl. #SmallBusiness #Malta #2AM.
 - `title`: a short video title (≤ 60 chars).
 

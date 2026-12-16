@@ -1,0 +1,16 @@
+{
+  "id": "000-posted-15dec",
+  "note": "Video posted manually on 15 Dec 2026 (barber, Classic Cuts). Kept only so new scripts never repeat it. Never render or post this.",
+  "business": "barber",
+  "format": "narrator",
+  "lines": [
+    { "text": "It's 2AM. The whole town is asleep." },
+    { "text": "Every shop on the street is closed." },
+    { "text": "But somewhere, someone is searching for exactly what they sell." },
+    { "text": "Only one shop is still open. Online." },
+    { "text": "Its website shows the prices, the opening hours, and a booking button." },
+    { "text": "By morning, the bookings are already waiting." },
+    { "text": "2AM. Open, even when you're closed." }
+  ],
+  "caption": "It's 2AM. Every shop on the street is closed. 🌙  But your customers are still awake, and they're searching."
+}
