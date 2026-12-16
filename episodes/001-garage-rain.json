@@ -1,0 +1,120 @@
+{
+  "id": "001-garage-rain",
+  "business": "garage",
+  "hero": {
+    "name": "Corner Garage",
+    "balcony": "#2f4f8a"
+  },
+  "shops": [
+    "Bakery",
+    "Café",
+    "Florist",
+    "Corner Garage",
+    "Hardware",
+    "Tailor",
+    "Deli"
+  ],
+  "clock": "2:00",
+  "search": {
+    "query": "mechanic open tomorrow",
+    "title": "Mechanics near you",
+    "rating": "4.8",
+    "others": [
+      [
+        "Auto Fix",
+        "4.6"
+      ],
+      [
+        "Quick Repairs",
+        "4.4"
+      ]
+    ],
+    "badge": "Website  ·  Book online"
+  },
+  "site": {
+    "domain": "cornergarage.mt",
+    "icon": "wrench",
+    "tagline": "Honest repairs, done on time",
+    "listTitle": "Services",
+    "items": [
+      [
+        "Car service",
+        "€85"
+      ],
+      [
+        "Brake check",
+        "€30"
+      ],
+      [
+        "Battery replacement",
+        "€95"
+      ]
+    ],
+    "hours": [
+      [
+        "Mon to Fri",
+        "7:30 to 17:00"
+      ],
+      [
+        "Saturday",
+        "8:00 to 12:00"
+      ]
+    ],
+    "cta": "Book a repair"
+  },
+  "notifs": [
+    [
+      "New booking",
+      "Car service, 8:00"
+    ],
+    [
+      "New booking",
+      "Brake check, 10:30"
+    ],
+    [
+      "New booking",
+      "Battery, 13:00"
+    ]
+  ],
+  "lines": [
+    {
+      "text": "2AM. Rain on an empty street.",
+      "say": "Two A M. Rain on an empty street."
+    },
+    {
+      "text": "Every garage on the road is shut."
+    },
+    {
+      "text": "But someone's car just broke down. They need a mechanic, fast."
+    },
+    {
+      "text": "One garage answers. Online."
+    },
+    {
+      "text": "Its website shows the services, the prices, and a booking button."
+    },
+    {
+      "text": "By sunrise, the bookings are already in."
+    },
+    {
+      "text": "2AM. Open, even when you're closed.",
+      "say": "Two A M. Open, even when you're closed."
+    }
+  ],
+  "tag": {
+    "headline": "Open, even when you're closed.",
+    "sub": "One-page websites for small businesses"
+  },
+  "look": {
+    "mirror": true,
+    "rain": true,
+    "sky": "#0b1226",
+    "dawn": "#c98a6a",
+    "accent": "#ffc857",
+    "seed": 2,
+    "opening": "low"
+  },
+  "voice": "af_heart",
+  "caption": "It's 2AM and it's raining. Every garage on the street is shut 🌧️\n\nBut someone's car just broke down, and they're already searching for a mechanic for tomorrow morning.\n\nThe garage with a website is the one they find, trust and book. Even at 2AM.\n\nWe build simple one-page websites with your services, prices, opening hours and a booking button, so you're open even when you're closed.\n\n📩 info.2amweb@gmail.com\n\n#SmallBusiness #WebDesign #Malta #Mechanic #2AM",
+  "title": "2AM: the garage that stays open online"
+}

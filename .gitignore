@@ -1,0 +1,5 @@
+models/
+work/
+out/
+engine/node_modules/
+__pycache__/
