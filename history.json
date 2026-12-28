@@ -1,4 +1,12 @@
 {
   "account": "144244548",
-  "posted": []
+  "posted": [
+    {
+      "date": "2026-12-28",
+      "id": "002-open-at-2am",
+      "business": "barber",
+      "angle": "Sara books a barber at 2AM; Luca wakes to bookings (Blender)",
+      "post": "urn:li:ugcPost:7543235483233869825"
+    }
+  ]
 }
