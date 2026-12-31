@@ -7,6 +7,13 @@
       "business": "barber",
       "angle": "Sara books a barber at 2AM; Luca wakes to bookings (Blender)",
       "post": "urn:li:ugcPost:7543235483233869825"
+    },
+    {
+      "date": "2026-12-31",
+      "id": "003-locked-door",
+      "business": "bakery",
+      "angle": "Mia breaks the locked bakery door handle; 'What website?' 'Exactly.' (3D comedy, dialogue)",
+      "post": "urn:li:ugcPost:7544384843732738048"
     }
   ]
 }
